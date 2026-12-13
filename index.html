@@ -111,7 +111,7 @@
     .wrapper {
       width: 100%;
       max-width: 460px;
-      padding: 6px 14px 36px;
+      padding: 6px 14px 40px;
       margin: 0 auto;
       position: relative;
       z-index: 10;
@@ -122,10 +122,10 @@
       display: flex;
       align-items: flex-end;
       gap: 10px;
-      margin-bottom: -10px;
-      padding: 0 4px;
+      margin-bottom: -6px;
+      padding: 0 6px;
       position: relative;
-      z-index: 20;
+      z-index: 30;
     }
 
     .santa-btn {
@@ -197,107 +197,130 @@
       border-color: transparent #faefd8 transparent transparent;
     }
 
-    /* Gaveeske-kort */
-    .gift-box {
+    /* Realistisk 3D-gaveeske-container */
+    .gift-stage {
       width: 100%;
-      background: linear-gradient(165deg, #9d231b 0%, #6f140f 100%);
-      border: 3px solid #d4af37;
-      border-radius: 22px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 224, 130, 0.25);
       position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.8s ease;
+      padding-top: 4px;
     }
 
-    .gift-box.magic-glow {
-      box-shadow: 0 0 38px rgba(255, 224, 115, 0.85), 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(255, 244, 180, 0.65);
-    }
-
-    /* Gullbånd på esken */
-    .ribbon-v {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      right: 22%;
-      width: 22px;
-      background: linear-gradient(90deg, #b88924, #f5d76e 50%, #b88924);
-      opacity: 0.88;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Kristtorn-pynt nede til høyre */
-    .holly-corner {
-      position: absolute;
-      bottom: 8px;
-      right: 10px;
-      width: 34px;
-      height: 34px;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.92;
-    }
-
-    /* Lokk på esken */
+    /* Eskelokket – bredere enn eskekroppen med overheng og dybde */
     .gift-lid {
-      background: linear-gradient(180deg, #b82920 0%, #8b1c15 100%);
-      border-bottom: 4px solid #d4af37;
-      padding: 16px 16px 14px;
+      width: 100%;
+      min-height: 76px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(180deg, #cf3328 0%, #a52219 65%, #821710 100%);
+      border-top: 2px solid #f28b82;
+      border-left: 2px solid #b5271d;
+      border-right: 2px solid #6e120c;
+      border-bottom: 4px solid #590c07;
+      border-radius: 14px 14px 10px 10px;
+      padding: 14px 14px 12px;
       position: relative;
-      z-index: 4;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      z-index: 20;
+      box-shadow:
+        0 12px 22px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 220, 200, 0.35),
+        inset 0 -3px 6px rgba(45, 5, 3, 0.55);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.75s ease;
     }
 
     .gift-lid.opened {
-      transform: translateY(-20px) rotate(-1.8deg);
+      transform: translateY(-22px) rotate(-1.6deg);
+      box-shadow:
+        0 24px 34px rgba(0, 0, 0, 0.65),
+        inset 0 2px 4px rgba(255, 220, 200, 0.45);
     }
 
+    /* Horisontalt silkebånd over lokket */
     .lid-ribbon-h {
       position: absolute;
       left: 0;
       right: 0;
       top: 50%;
       transform: translateY(-50%);
-      height: 18px;
-      background: linear-gradient(180deg, #b88924, #f5d76e 50%, #b88924);
-      z-index: 1;
-    }
-
-    /* Gullsløyfe der båndene krysser */
-    .lid-bow {
-      position: absolute;
-      right: calc(22% - 15px);
-      top: 50%;
-      transform: translateY(-52%);
-      width: 52px;
-      height: 32px;
+      height: 22px;
+      background: linear-gradient(
+        180deg,
+        #8f6512 0%,
+        #d4af37 18%,
+        #fff0a6 48%,
+        #d4af37 82%,
+        #7d560c 100%
+      );
+      border-top: 1px solid rgba(255, 248, 200, 0.75);
+      border-bottom: 1px solid rgba(75, 48, 4, 0.85);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38);
       z-index: 2;
-      pointer-events: none;
     }
 
+    /* Vertikal båndbit på lokket */
+    .lid-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20%;
+      width: 26px;
+      background: linear-gradient(
+        90deg,
+        #8f6512 0%,
+        #d4af37 20%,
+        #fff0a6 50%,
+        #d4af37 80%,
+        #7d560c 100%
+      );
+      border-left: 1px solid rgba(255, 248, 200, 0.7);
+      border-right: 1px solid rgba(75, 48, 4, 0.85);
+      box-shadow: 3px 0 7px rgba(0, 0, 0, 0.35);
+      z-index: 3;
+    }
+
+    /* Stor, realistisk gullsløyfe med båndhaler på lokket */
+    .lid-bow-svg {
+      position: absolute;
+      left: calc(20% - 41px);
+      top: 50%;
+      transform: translateY(-42%);
+      width: 108px;
+      height: 76px;
+      z-index: 12;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+    }
+
+    /* Stor kristtorn på lokket */
     .holly-lid {
       position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
-      z-index: 2;
+      right: 12px;
+      top: -12px;
+      width: 58px;
+      height: 58px;
+      z-index: 14;
       pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
     }
 
+    /* Til/Fra-gavelapp festet i sløyfen */
     .tag-card {
       position: relative;
-      z-index: 3;
+      z-index: 10;
       margin-left: auto;
+      margin-right: 26px;
       width: fit-content;
-      background: #fffcf3;
+      background: linear-gradient(180deg, #fffdf7 0%, #f5e6c8 100%);
       color: #2f1b16;
-      border: 2px solid #d4af37;
-      border-radius: 10px;
-      padding: 6px 12px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
-      transform: rotate(2deg);
+      border: 2px solid #c99e32;
+      border-radius: 9px;
+      padding: 6px 13px;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.38);
+      transform: rotate(2.5deg);
       font-size: 0.78rem;
       line-height: 1.35;
     }
@@ -307,9 +330,78 @@
       color: #8f1d16;
     }
 
+    /* Selve eskekroppen – litt smalere enn lokket så lokket får ekte overheng */
+    .gift-box {
+      width: 94%;
+      margin: -6px auto 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        radial-gradient(circle at 30% 25%, #b3281e 0%, #861811 58%, #590d08 100%);
+      border-left: 2px solid #a8251c;
+      border-right: 3px solid #4a0905;
+      border-bottom: 5px solid #3b0603;
+      border-radius: 0 0 18px 18px;
+      box-shadow:
+        0 22px 42px rgba(0, 0, 0, 0.65),
+        inset 0 14px 18px -8px rgba(0, 0, 0, 0.65),
+        inset 4px 0 12px rgba(255, 190, 175, 0.14),
+        inset -6px 0 14px rgba(30, 3, 2, 0.45);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.8s ease;
+    }
+
+    .gift-box.magic-glow {
+      box-shadow:
+        0 0 42px rgba(255, 224, 115, 0.88),
+        0 22px 42px rgba(0, 0, 0, 0.65),
+        inset 0 14px 18px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Kontinuerlig vertikalt silkebånd nedover esken (linjert med lokket) */
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(20% - 2px);
+      width: 26px;
+      background: linear-gradient(
+        90deg,
+        #8f6512 0%,
+        #d4af37 20%,
+        #fff0a6 50%,
+        #d4af37 80%,
+        #7d560c 100%
+      );
+      border-left: 1px solid rgba(255, 248, 200, 0.55);
+      border-right: 1px solid rgba(75, 48, 4, 0.8);
+      box-shadow: 3px 0 8px rgba(0, 0, 0, 0.4);
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Stor kristtorn-dekorasjon nede til høyre på esken */
+    .holly-corner {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 62px;
+      height: 62px;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    }
+
     /* Selve innholdet i esken */
     .gift-body {
-      padding: 20px 14px 22px;
+      padding: 24px 12px 24px;
       position: relative;
       z-index: 3;
       text-align: center;
@@ -317,35 +409,36 @@
 
     h1 {
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 1.65rem;
+      font-size: 1.62rem;
       font-weight: 900;
       margin: 0 0 8px;
       color: #fff6dc;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
       letter-spacing: 0.5px;
     }
 
     .subtitle {
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.42;
       color: #fcefd4;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
       margin: 0 auto 18px;
-      max-width: 340px;
+      max-width: 330px;
     }
 
     /* 8 målruter */
     .slots-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
       width: 100%;
       margin: 0 auto 18px;
     }
 
     .slot {
       aspect-ratio: 3 / 4.1;
-      background: rgba(25, 8, 6, 0.48);
-      border: 2px dashed rgba(245, 215, 110, 0.7);
+      background: rgba(20, 5, 4, 0.56);
+      border: 2px dashed rgba(245, 215, 110, 0.78);
       border-radius: 9px;
       display: flex;
       align-items: center;
@@ -354,24 +447,25 @@
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
       user-select: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
     }
 
     .slot.drag-over {
       border-color: #fff3b0;
-      background: rgba(245, 215, 110, 0.25);
+      background: rgba(245, 215, 110, 0.28);
       transform: scale(1.06);
     }
 
     .slot .slot-num {
       font-size: 0.75rem;
-      color: rgba(255, 240, 200, 0.45);
+      color: rgba(255, 240, 200, 0.52);
       font-weight: 600;
     }
 
     .slot.filled {
       border: 2px solid #f5d76e;
       background: linear-gradient(165deg, #214934 0%, #143022 100%);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
     }
 
     .slot.filled .placed-letter {
@@ -384,7 +478,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+      font-size: clamp(1.08rem, 4.4vw, 1.42rem);
       font-weight: 900;
       color: #9e261e;
       line-height: 1;
@@ -417,6 +511,7 @@
     .tray-label {
       font-size: 0.85rem;
       color: #f7dc82;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
       margin-bottom: 8px;
       font-weight: 600;
     }
@@ -424,13 +519,14 @@
     .cards-tray {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
-      gap: 5px;
+      gap: 4px;
       width: 100%;
-      padding: 8px 6px;
-      background: rgba(18, 6, 4, 0.38);
-      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      padding: 8px 5px;
+      background: rgba(16, 4, 3, 0.48);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
       border-radius: 14px;
       margin-bottom: 12px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
     }
 
     .mini-card {
@@ -444,7 +540,7 @@
       cursor: grab;
       touch-action: none;
       user-select: none;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -469,7 +565,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+      font-size: clamp(1.08rem, 4.4vw, 1.42rem);
       font-weight: 900;
       color: #9e261e;
       line-height: 1;
@@ -499,9 +595,9 @@
     }
 
     .reset-btn {
-      background: rgba(255, 250, 240, 0.14);
+      background: rgba(24, 6, 4, 0.45);
       color: #fcefd4;
-      border: 1.5px solid rgba(245, 215, 110, 0.55);
+      border: 1.5px solid rgba(245, 215, 110, 0.65);
       border-radius: 20px;
       padding: 7px 16px;
       font-family: 'Fredoka', sans-serif;
@@ -512,7 +608,7 @@
     }
 
     .reset-btn:hover {
-      background: rgba(255, 250, 240, 0.24);
+      background: rgba(255, 250, 240, 0.22);
     }
 
     /* Videoseksjon som låses opp */
@@ -612,35 +708,67 @@
       </div>
     </div>
 
-    <!-- Gaveeske -->
-    <div class="gift-box" id="giftBox">
-      <div class="ribbon-v"></div>
-
-      <!-- Kristtorn nede til høyre -->
-      <svg class="holly-corner" viewBox="0 0 40 40" aria-hidden="true">
-        <path d="M20 22 C10 18, 6 10, 14 7 C17 11, 20 15, 20 22 Z" fill="#2e7d32"/>
-        <path d="M20 22 C30 18, 34 10, 26 7 C23 11, 20 15, 20 22 Z" fill="#1b5e20"/>
-        <circle cx="18" cy="23" r="3.3" fill="#ff5252"/>
-        <circle cx="23" cy="24" r="3.3" fill="#d32f2f"/>
-        <circle cx="20" cy="27" r="3.1" fill="#ff1744"/>
-      </svg>
-
+    <!-- Realistisk gaveeske med overhengende lokk og gullsløyfe -->
+    <div class="gift-stage">
       <div class="gift-lid" id="giftLid">
         <div class="lid-ribbon-h"></div>
+        <div class="lid-ribbon-v"></div>
 
-        <!-- Kristtorn på lokket -->
-        <svg class="holly-lid" viewBox="0 0 40 40" aria-hidden="true">
-          <path d="M20 20 C10 16, 6 8, 14 5 C17 9, 20 13, 20 20 Z" fill="#2e7d32"/>
-          <path d="M20 20 C30 16, 34 8, 26 5 C23 9, 20 13, 20 20 Z" fill="#1b5e20"/>
-          <circle cx="18" cy="21" r="3.2" fill="#ff5252"/>
-          <circle cx="23" cy="22" r="3.2" fill="#d32f2f"/>
+        <!-- Stor, detaljert gullsløyfe med silkefolder og hengende båndhaler -->
+        <svg class="lid-bow-svg" viewBox="0 0 120 88" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldLoopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0a6"/>
+              <stop offset="45%" stop-color="#e3b938"/>
+              <stop offset="100%" stop-color="#8c6210"/>
+            </linearGradient>
+            <linearGradient id="goldLoopRight" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff0a6"/>
+              <stop offset="45%" stop-color="#e3b938"/>
+              <stop offset="100%" stop-color="#8c6210"/>
+            </linearGradient>
+            <linearGradient id="goldTail" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9e7216"/>
+              <stop offset="50%" stop-color="#ffe885"/>
+              <stop offset="100%" stop-color="#9e7216"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Båndhaler som henger ned -->
+          <path d="M54 36 L34 78 L45 73 L50 82 L60 40 Z" fill="url(#goldTail)" stroke="#7a530a" stroke-width="1.2"/>
+          <path d="M66 36 L86 78 L75 73 L70 82 L60 40 Z" fill="url(#goldTail)" stroke="#7a530a" stroke-width="1.2"/>
+
+          <!-- Bakre sløyfebuer -->
+          <path d="M56 32 C32 8, 8 16, 16 34 C22 45, 44 38, 56 32 Z" fill="url(#goldLoopLeft)" stroke="#7a530a" stroke-width="1.4"/>
+          <path d="M64 32 C88 8, 112 16, 104 34 C98 45, 76 38, 64 32 Z" fill="url(#goldLoopRight)" stroke="#7a530a" stroke-width="1.4"/>
+
+          <!-- Indre skyggefoll i sløyfene -->
+          <path d="M52 32 C36 20, 22 23, 25 31 C28 36, 42 35, 52 32 Z" fill="#7a530a" opacity="0.45"/>
+          <path d="M68 32 C84 20, 98 23, 95 31 C92 36, 78 35, 68 32 Z" fill="#7a530a" opacity="0.45"/>
+
+          <!-- Midtknute -->
+          <rect x="51" y="22" width="18" height="20" rx="6" fill="url(#goldLoopLeft)" stroke="#7a530a" stroke-width="1.5"/>
+          <path d="M55 25 L65 25" stroke="#fff9d2" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
         </svg>
 
-        <!-- Gullsløyfe -->
-        <svg class="lid-bow" viewBox="0 0 60 36" aria-hidden="true">
-          <path d="M28 18 C14 4, 4 10, 10 22 C14 27, 23 23, 28 18 Z" fill="#f5d76e" stroke="#9e7216" stroke-width="1.5"/>
-          <path d="M32 18 C46 4, 56 10, 50 22 C46 27, 37 23, 32 18 Z" fill="#f5d76e" stroke="#9e7216" stroke-width="1.5"/>
-          <circle cx="30" cy="18" r="5.5" fill="#ffe885" stroke="#9e7216" stroke-width="1.5"/>
+        <!-- Stor kristtorn-dekorasjon på lokket -->
+        <svg class="holly-lid" viewBox="0 0 70 70" aria-hidden="true">
+          <!-- Venstre blad -->
+          <path d="M35 36 C24 22, 10 20, 7 29 C13 32, 12 38, 8 42 C16 44, 26 42, 35 36 Z" fill="#1b5e20" stroke="#0d3b12" stroke-width="1.3"/>
+          <path d="M33 35 L13 33" stroke="#66bb6a" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Høyre blad -->
+          <path d="M35 36 C46 22, 60 20, 63 29 C57 32, 58 38, 62 42 C54 44, 44 42, 35 36 Z" fill="#2e7d32" stroke="#0d3b12" stroke-width="1.3"/>
+          <path d="M37 35 L57 33" stroke="#81c784" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Toppblad -->
+          <path d="M35 35 C27 22, 28 10, 35 6 C42 10, 43 22, 35 35 Z" fill="#388e3c" stroke="#0d3b12" stroke-width="1.3"/>
+          <path d="M35 32 L35 12" stroke="#a5d6a7" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Blankrøde bær med lysglimt -->
+          <circle cx="30" cy="39" r="5.5" fill="#d32f2f" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="28.3" cy="37.2" r="1.6" fill="#ffcdd2"/>
+          <circle cx="40" cy="39" r="5.5" fill="#c62828" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="38.3" cy="37.2" r="1.6" fill="#ffcdd2"/>
+          <circle cx="35" cy="46" r="5.8" fill="#ff1744" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="33.2" cy="44.2" r="1.7" fill="#ffffff"/>
         </svg>
 
         <div class="tag-card">
@@ -649,45 +777,62 @@
         </div>
       </div>
 
-      <div class="gift-body">
-        <h1>God jul, Amanda!</h1>
-        <p class="subtitle">
-          Dra bokstavkortene inn i rutene i riktig rekkefølge – eller trykk på et kort – for å pakke opp julevideoen!
-        </p>
+      <!-- Eskekroppen -->
+      <div class="gift-box" id="giftBox">
+        <div class="ribbon-v"></div>
 
-        <!-- 8 målruter -->
-        <div class="slots-grid" id="slotsGrid">
-          <div class="slot" data-slot="0"><span class="slot-num">1</span></div>
-          <div class="slot" data-slot="1"><span class="slot-num">2</span></div>
-          <div class="slot" data-slot="2"><span class="slot-num">3</span></div>
-          <div class="slot" data-slot="3"><span class="slot-num">4</span></div>
-          <div class="slot" data-slot="4"><span class="slot-num">5</span></div>
-          <div class="slot" data-slot="5"><span class="slot-num">6</span></div>
-          <div class="slot" data-slot="6"><span class="slot-num">7</span></div>
-          <div class="slot" data-slot="7"><span class="slot-num">8</span></div>
-        </div>
+        <!-- Stor kristtorn nede til høyre -->
+        <svg class="holly-corner" viewBox="0 0 70 70" aria-hidden="true">
+          <path d="M36 38 C22 30, 10 34, 9 44 C15 45, 16 51, 13 56 C22 55, 30 48, 36 38 Z" fill="#1b5e20" stroke="#0d3b12" stroke-width="1.3"/>
+          <path d="M36 38 C42 22, 54 16, 61 23 C57 28, 61 33, 65 36 C56 41, 46 41, 36 38 Z" fill="#2e7d32" stroke="#0d3b12" stroke-width="1.3"/>
+          <circle cx="33" cy="41" r="5.4" fill="#d32f2f" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="31.3" cy="39.3" r="1.6" fill="#ffcdd2"/>
+          <circle cx="42" cy="43" r="5.4" fill="#c62828" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="40.3" cy="41.3" r="1.6" fill="#ffcdd2"/>
+          <circle cx="36" cy="49" r="5.6" fill="#ff1744" stroke="#7f0000" stroke-width="1"/>
+          <circle cx="34.2" cy="47.2" r="1.7" fill="#ffffff"/>
+        </svg>
 
-        <div id="puzzleControls">
-          <div class="tray-label">Dine 8 bokstavkort (dra opp eller trykk):</div>
-          <div class="cards-tray" id="cardsTray"></div>
-          <button type="button" class="reset-btn" id="resetBtn">Legg kortene tilbake</button>
-        </div>
+        <div class="gift-body">
+          <h1>God jul, Amanda!</h1>
+          <p class="subtitle">
+            Dra bokstavkortene inn i rutene i riktig rekkefølge – eller trykk på et kort – for å pakke opp julevideoen!
+          </p>
 
-        <!-- Opplåst julevideo -->
-        <div class="reveal-box" id="revealBox">
-          <div class="reveal-badge">✦ JULEMAGIEN ER LÅST OPP ✦</div>
-          <div class="video-frame">
-            <iframe
-              id="ytPlayer"
-              src=""
-              title="Juleoverraskelse til Amanda"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <!-- 8 målruter -->
+          <div class="slots-grid" id="slotsGrid">
+            <div class="slot" data-slot="0"><span class="slot-num">1</span></div>
+            <div class="slot" data-slot="1"><span class="slot-num">2</span></div>
+            <div class="slot" data-slot="2"><span class="slot-num">3</span></div>
+            <div class="slot" data-slot="3"><span class="slot-num">4</span></div>
+            <div class="slot" data-slot="4"><span class="slot-num">5</span></div>
+            <div class="slot" data-slot="5"><span class="slot-num">6</span></div>
+            <div class="slot" data-slot="6"><span class="slot-num">7</span></div>
+            <div class="slot" data-slot="7"><span class="slot-num">8</span></div>
           </div>
-          <a id="ytExternalLink" class="yt-link-btn" href="#" target="_blank" rel="noopener">
-            Åpne videoen i fullskjerm på YouTube
-          </a>
+
+          <div id="puzzleControls">
+            <div class="tray-label">Dine 8 bokstavkort (dra opp eller trykk):</div>
+            <div class="cards-tray" id="cardsTray"></div>
+            <button type="button" class="reset-btn" id="resetBtn">Legg kortene tilbake</button>
+          </div>
+
+          <!-- Opplåst julevideo -->
+          <div class="reveal-box" id="revealBox">
+            <div class="reveal-badge">✦ JULEMAGIEN ER LÅST OPP ✦</div>
+            <div class="video-frame">
+              <iframe
+                id="ytPlayer"
+                src=""
+                title="Juleoverraskelse til Amanda"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <a id="ytExternalLink" class="yt-link-btn" href="#" target="_blank" rel="noopener">
+              Åpne videoen i fullskjerm på YouTube
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -745,7 +890,6 @@
     resizeMagicCanvas();
     window.addEventListener("resize", resizeMagicCanvas);
 
-    // Skjul velkomstboblen pent etter 6 sekunder hvis ingen har trykket
     welcomeTimer = setTimeout(() => {
       speechBubble.classList.remove("visible");
     }, 6000);
@@ -757,7 +901,6 @@
       }
     }
 
-    // Bygg kortbrettet
     function buildTray() {
       cardsTray.innerHTML = "";
       INITIAL_CARDS.forEach((card) => {
@@ -945,7 +1088,6 @@
       }, 650);
     }
 
-    // Julenisse-trykk: hopper, spiller Bjelleklang og viser hint
     santaBtn.addEventListener("click", () => {
       hideWelcomeTimer();
       santaBtn.classList.remove("santa-hop");
@@ -1079,7 +1221,6 @@
           drawStar(mCtx, arcX, arcY, 4, 12, 4, t * 4, "#ffffff", 1);
         }
 
-        // Tegn glødende gullspor langs stjernebuen
         for (let j = 1; j < trailPoints.length; j++) {
           const p0 = trailPoints[j - 1];
           const p1 = trailPoints[j];
