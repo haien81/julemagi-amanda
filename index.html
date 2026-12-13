@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Juleoverraskelse til Amanda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1f4b34 0%, #102a1d 60%, #081810 100%);
+      font-family: 'Fredoka', sans-serif;
+      color: #fffaf0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Snøfnugg i bakgrunnen */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.75);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* Lyslenke øverst */
+    .lights-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px 4px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: twinkle 1.8s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff595e; box-shadow: 0 0 10px #ff595e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffca3a; box-shadow: 0 0 10px #ffca3a; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #8ac926; box-shadow: 0 0 10px #8ac926; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 10px #4cc9f0; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Hovedbeholder */
+    .wrapper {
+      width: 100%;
+      max-width: 460px;
+      padding: 6px 14px 36px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Julenisse + taleboble */
+    .santa-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: -10px;
+      padding: 0 4px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .santa-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      transition: transform 0.2s ease;
+    }
+
+    .santa-btn:active {
+      transform: scale(0.94);
+    }
+
+    .santa-hop {
+      animation: santaHop 0.45s ease;
+    }
+
+    @keyframes santaHop {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-10px) scale(1.06); }
+      75% { transform: translateY(2px) scale(0.98); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: linear-gradient(180deg, #fffdf6 0%, #f8ebd0 100%);
+      color: #2c1814;
+      border: 2.5px solid #d4af37;
+      border-radius: 16px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.35;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      position: relative;
+      opacity: 0;
+      transform: translateY(4px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .speech-bubble.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      bottom: 14px;
+      border-width: 7px 10px 7px 0;
+      border-style: solid;
+      border-color: transparent #d4af37 transparent transparent;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      left: -7px;
+      bottom: 15px;
+      border-width: 6px 8px 6px 0;
+      border-style: solid;
+      border-color: transparent #faefd8 transparent transparent;
+    }
+
+    /* Gaveeske-kort */
+    .gift-box {
+      width: 100%;
+      background: linear-gradient(165deg, #9d231b 0%, #6f140f 100%);
+      border: 3px solid #d4af37;
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 224, 130, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gullbånd på esken */
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22%;
+      width: 22px;
+      background: linear-gradient(90deg, #b88924, #f5d76e 50%, #b88924);
+      opacity: 0.88;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Lokk på esken */
+    .gift-lid {
+      background: linear-gradient(180deg, #b82920 0%, #8b1c15 100%);
+      border-bottom: 4px solid #d4af37;
+      padding: 16px 16px 14px;
+      position: relative;
+      z-index: 4;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .gift-lid.opened {
+      transform: translateY(-18px) rotate(-1.5deg);
+    }
+
+    .lid-ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 18px;
+      background: linear-gradient(180deg, #b88924, #f5d76e 50%, #b88924);
+      z-index: 1;
+    }
+
+    .tag-card {
+      position: relative;
+      z-index: 3;
+      margin-left: auto;
+      width: fit-content;
+      background: #fffcf3;
+      color: #2f1b16;
+      border: 2px solid #d4af37;
+      border-radius: 10px;
+      padding: 6px 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      transform: rotate(2deg);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .tag-card span {
+      font-weight: 700;
+      color: #8f1d16;
+    }
+
+    /* Selve innholdet i esken */
+    .gift-body {
+      padding: 20px 14px 22px;
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: #fff6dc;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      line-height: 1.42;
+      color: #fcefd4;
+      margin: 0 auto 18px;
+      max-width: 340px;
+    }
+
+    /* 8 målruter */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+      margin: 0 auto 18px;
+    }
+
+    .slot {
+      aspect-ratio: 3 / 4.1;
+      background: rgba(25, 8, 6, 0.48);
+      border: 2px dashed rgba(245, 215, 110, 0.7);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .slot.drag-over {
+      border-color: #fff3b0;
+      background: rgba(245, 215, 110, 0.25);
+      transform: scale(1.06);
+    }
+
+    .slot .slot-num {
+      font-size: 0.75rem;
+      color: rgba(255, 240, 200, 0.45);
+      font-weight: 600;
+    }
+
+    .slot.filled {
+      border: 2px solid #f5d76e;
+      background: linear-gradient(165deg, #214934 0%, #143022 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .slot.filled .placed-letter {
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fffdf7 0%, #f6ead0 100%);
+      border: 2px solid #c93b31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+      font-weight: 900;
+      color: #9e261e;
+      line-height: 1;
+    }
+
+    .slot.unlocked {
+      border-color: #8ac926;
+      box-shadow: 0 0 14px rgba(138, 201, 38, 0.75);
+      animation: popWin 0.45s ease;
+    }
+
+    @keyframes popWin {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .shake {
+      animation: shakeRow 0.42s ease;
+    }
+
+    @keyframes shakeRow {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    /* Kortbrett under */
+    .tray-label {
+      font-size: 0.85rem;
+      color: #f7dc82;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .cards-tray {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+      padding: 8px 6px;
+      background: rgba(18, 6, 4, 0.38);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mini-card {
+      aspect-ratio: 3 / 4.1;
+      background: linear-gradient(165deg, #214934 0%, #143022 100%);
+      border: 2px solid #d4af37;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .mini-card:active {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
+
+    .mini-card.used {
+      opacity: 0.22;
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+
+    .mini-circle {
+      width: 82%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fffdf7 0%, #f6ead0 100%);
+      border: 2px solid #c93b31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.1rem, 4.5vw, 1.45rem);
+      font-weight: 900;
+      color: #9e261e;
+      line-height: 1;
+    }
+
+    /* Flytende kort under touch-drag */
+    .drag-ghost {
+      position: fixed;
+      width: 48px;
+      height: 64px;
+      background: linear-gradient(165deg, #214934 0%, #143022 100%);
+      border: 2.5px solid #f5d76e;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -65%) scale(1.12);
+    }
+
+    .drag-ghost .mini-circle {
+      width: 36px;
+      height: 36px;
+      font-size: 1.35rem;
+    }
+
+    .reset-btn {
+      background: rgba(255, 250, 240, 0.14);
+      color: #fcefd4;
+      border: 1.5px solid rgba(245, 215, 110, 0.55);
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background: rgba(255, 250, 240, 0.24);
+    }
+
+    /* Videoseksjon som låses opp */
+    .reveal-box {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(180deg, #173a28 0%, #0e261a 100%);
+      border: 2.5px solid #f5d76e;
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      animation: revealFade 0.65s ease forwards;
+    }
+
+    .reveal-box.active {
+      display: block;
+    }
+
+    @keyframes revealFade {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reveal-badge {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #f7dc82;
+      margin-bottom: 10px;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #d4af37;
+      background: #000;
+      margin-bottom: 12px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-link-btn {
+      display: inline-block;
+      background: linear-gradient(180deg, #f5d76e 0%, #d4af37 100%);
+      color: #2b1815;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Glitter-partikler ved seier */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.3rem;
+      animation: sparkleFly 1.4s ease-out forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snowContainer"></div>
+
+  <div class="lights-bar" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Julenisse og taleboble -->
+    <div class="santa-row">
+      <button class="santa-btn" id="santaBtn" aria-label="Trykk på julenissen for tips">
+        <svg viewBox="0 0 100 100" width="68" height="68">
+          <!-- Lue -->
+          <path d="M22 44 C24 16, 68 12, 82 32 C72 32, 66 36, 65 44 Z" fill="#c93028"/>
+          <circle cx="84" cy="33" r="7" fill="#fffdf8"/>
+          <rect x="20" y="38" width="52" height="11" rx="5.5" fill="#fffdf8"/>
+          <!-- Ansikt -->
+          <circle cx="46" cy="57" r="20" fill="#fbd2b8"/>
+          <!-- Øyne -->
+          <circle cx="39" cy="53" r="2.5" fill="#2b1815"/>
+          <circle cx="53" cy="53" r="2.5" fill="#2b1815"/>
+          <!-- Kinn -->
+          <circle cx="34" cy="59" r="3.5" fill="#f28b82" opacity="0.65"/>
+          <circle cx="58" cy="59" r="3.5" fill="#f28b82" opacity="0.65"/>
+          <!-- Nese -->
+          <circle cx="46" cy="58" r="4.2" fill="#e06666"/>
+          <!-- Skjegg -->
+          <path d="M24 58 C22 82, 34 94, 46 94 C58 94, 70 82, 68 58 C60 66, 32 66, 24 58 Z" fill="#fffdf8"/>
+          <!-- Bart -->
+          <path d="M33 64 C39 60, 45 62, 46 65 C47 62, 53 60, 59 64 C55 69, 48 68, 46 66 C44 68, 37 69, 33 64 Z" fill="#f4efe6"/>
+        </svg>
+      </button>
+
+      <div class="speech-bubble visible" id="speechBubble">
+        Ho-ho! Trykk på meg hvis du vil ha noen tips! 🎅✨
+      </div>
+    </div>
+
+    <!-- Gaveeske -->
+    <div class="gift-box">
+      <div class="ribbon-v"></div>
+
+      <div class="gift-lid" id="giftLid">
+        <div class="lid-ribbon-h"></div>
+        <div class="tag-card">
+          <div><span>TIL:</span> Amanda</div>
+          <div><span>FRA:</span> Familien</div>
+        </div>
+      </div>
+
+      <div class="gift-body">
+        <h1>God jul, Amanda!</h1>
+        <p class="subtitle">
+          Dra bokstavkortene inn i rutene i riktig rekkefølge – eller trykk på et kort – for å pakke opp julevideoen!
+        </p>
+
+        <!-- 8 målruter -->
+        <div class="slots-grid" id="slotsGrid">
+          <div class="slot" data-slot="0"><span class="slot-num">1</span></div>
+          <div class="slot" data-slot="1"><span class="slot-num">2</span></div>
+          <div class="slot" data-slot="2"><span class="slot-num">3</span></div>
+          <div class="slot" data-slot="3"><span class="slot-num">4</span></div>
+          <div class="slot" data-slot="4"><span class="slot-num">5</span></div>
+          <div class="slot" data-slot="5"><span class="slot-num">6</span></div>
+          <div class="slot" data-slot="6"><span class="slot-num">7</span></div>
+          <div class="slot" data-slot="7"><span class="slot-num">8</span></div>
+        </div>
+
+        <div id="puzzleControls">
+          <div class="tray-label">Dine 8 bokstavkort (dra opp eller trykk):</div>
+          <div class="cards-tray" id="cardsTray"></div>
+          <button type="button" class="reset-btn" id="resetBtn">Legg kortene tilbake</button>
+        </div>
+
+        <!-- Opplåst julevideo -->
+        <div class="reveal-box" id="revealBox">
+          <div class="reveal-badge">✦ JULEMAGIEN ER LÅST OPP ✦</div>
+          <div class="video-frame">
+            <iframe
+              id="ytPlayer"
+              src=""
+              title="Juleoverraskelse til Amanda"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <a id="ytExternalLink" class="yt-link-btn" href="#" target="_blank" rel="noopener">
+            Åpne videoen i fullskjerm på YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // BYTT UT DENNE MED DIN YOUTUBE VIDEO-ID FØR PUBLISERING:
+    const YOUTUBE_VIDEO_ID = "DIN_YOUTUBE_VIDEO_ID";
+    // ============================================================
+
+    const SECRET_WORD = "JULEMAGI";
+    const INITIAL_CARDS = [
+      { id: "c0", letter: "E" },
+      { id: "c1", letter: "G" },
+      { id: "c2", letter: "I" },
+      { id: "c3", letter: "M" },
+      { id: "c4", letter: "U" },
+      { id: "c5", letter: "L" },
+      { id: "c6", letter: "J" },
+      { id: "c7", letter: "A" }
+    ];
+
+    const SANTA_HINTS = [
+      "Ho-ho-ho! Har du funnet alle 8 bokstavene i esken? 🎁",
+      "Ordet har 8 bokstaver og er satt sammen av to fine ord!",
+      "De tre første bokstavene staver en høytid vi feirer i desember: J – U – L 🎄",
+      "De fem siste bokstavene er noe tryllende og eventyrlig: M – A – G – I ✨",
+      "Sett dem sammen: JULE + MAGI! Dra kortene opp i riktig rekkefølge!"
+    ];
+
+    let placed = Array(8).fill(null); // lagrer card-id per rute
+    let isUnlocked = false;
+    let hintIndex = 0;
+    let welcomeTimer = null;
+
+    const slotsGrid = document.getElementById("slotsGrid");
+    const slots = Array.from(document.querySelectorAll(".slot"));
+    const cardsTray = document.getElementById("cardsTray");
+    const resetBtn = document.getElementById("resetBtn");
+    const santaBtn = document.getElementById("santaBtn");
+    const speechBubble = document.getElementById("speechBubble");
+    const revealBox = document.getElementById("revealBox");
+    const giftLid = document.getElementById("giftLid");
+    const puzzleControls = document.getElementById("puzzleControls");
+
+    // Skjul velkomstboblen pent etter 6 sekunder hvis ingen har trykket
+    welcomeTimer = setTimeout(() => {
+      speechBubble.classList.remove("visible");
+    }, 6000);
+
+    function hideWelcomeTimer() {
+      if (welcomeTimer) {
+        clearTimeout(welcomeTimer);
+        welcomeTimer = null;
+      }
+    }
+
+    // Bygg kortbrettet
+    function buildTray() {
+      cardsTray.innerHTML = "";
+      INITIAL_CARDS.forEach((card) => {
+        const el = document.createElement("div");
+        el.className = "mini-card";
+        el.dataset.cardId = card.id;
+        el.dataset.letter = card.letter;
+        el.innerHTML = `<div class="mini-circle">${card.letter}</div>`;
+        cardsTray.appendChild(el);
+      });
+      attachCardEvents();
+    }
+
+    function renderBoard() {
+      const usedIds = new Set(placed.filter(Boolean));
+
+      document.querySelectorAll(".mini-card").forEach((cardEl) => {
+        if (usedIds.has(cardEl.dataset.cardId)) {
+          cardEl.classList.add("used");
+        } else {
+          cardEl.classList.remove("used");
+        }
+      });
+
+      slots.forEach((slotEl, idx) => {
+        const cardId = placed[idx];
+        if (cardId) {
+          const card = INITIAL_CARDS.find((c) => c.id === cardId);
+          slotEl.classList.add("filled");
+          slotEl.innerHTML = `<div class="placed-letter">${card.letter}</div>`;
+        } else {
+          slotEl.classList.remove("filled");
+          slotEl.innerHTML = `<span class="slot-num">${idx + 1}</span>`;
+        }
+      });
+
+      checkSolution();
+    }
+
+    function placeCardInSlot(cardId, targetSlotIndex) {
+      if (isUnlocked) return;
+      hideWelcomeTimer();
+      speechBubble.classList.remove("visible");
+
+      // Fjern kortet hvis det allerede ligger i en annen rute
+      const existingIdx = placed.indexOf(cardId);
+      if (existingIdx !== -1) {
+        placed[existingIdx] = null;
+      }
+
+      placed[targetSlotIndex] = cardId;
+      renderBoard();
+    }
+
+    function placeCardInNextFreeSlot(cardId) {
+      if (isUnlocked) return;
+      const freeIdx = placed.indexOf(null);
+      if (freeIdx !== -1) {
+        placeCardInSlot(cardId, freeIdx);
+      }
+    }
+
+    // Klikk på fylt rute sender kortet tilbake
+    slots.forEach((slotEl, idx) => {
+      slotEl.addEventListener("click", () => {
+        if (isUnlocked) return;
+        if (placed[idx]) {
+          placed[idx] = null;
+          renderBoard();
+        }
+      });
+    });
+
+    // Touch- og mus-drag + trykk på minikort
+    function attachCardEvents() {
+      document.querySelectorAll(".mini-card").forEach((cardEl) => {
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let ghost = null;
+
+        cardEl.addEventListener("pointerdown", (e) => {
+          if (isUnlocked || cardEl.classList.contains("used")) return;
+          e.preventDefault();
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+
+          const onPointerMove = (moveEvent) => {
+            const dx = moveEvent.clientX - startX;
+            const dy = moveEvent.clientY - startY;
+
+            if (!dragging && Math.hypot(dx, dy) > 8) {
+              dragging = true;
+              ghost = document.createElement("div");
+              ghost.className = "drag-ghost";
+              ghost.innerHTML = `<div class="mini-circle">${cardEl.dataset.letter}</div>`;
+              document.body.appendChild(ghost);
+            }
+
+            if (dragging && ghost) {
+              ghost.style.left = `${moveEvent.clientX}px`;
+              ghost.style.top = `${moveEvent.clientY}px`;
+
+              slots.forEach((s) => s.classList.remove("drag-over"));
+              const elemBelow = document.elementFromPoint(moveEvent.clientX, moveEvent.clientY);
+              const targetSlot = elemBelow ? elemBelow.closest(".slot") : null;
+              if (targetSlot) {
+                targetSlot.classList.add("drag-over");
+              }
+            }
+          };
+
+          const onPointerUp = (upEvent) => {
+            window.removeEventListener("pointermove", onPointerMove);
+            window.removeEventListener("pointerup", onPointerUp);
+            slots.forEach((s) => s.classList.remove("drag-over"));
+
+            if (ghost) {
+              ghost.remove();
+              ghost = null;
+            }
+
+            if (!dragging) {
+              // Rent trykk -> flytt til neste ledige rute
+              placeCardInNextFreeSlot(cardEl.dataset.cardId);
+            } else {
+              // Slipp over en målrute
+              const elemBelow = document.elementFromPoint(upEvent.clientX, upEvent.clientY);
+              const targetSlot = elemBelow ? elemBelow.closest(".slot") : null;
+              if (targetSlot) {
+                const slotIdx = Number(targetSlot.dataset.slot);
+                placeCardInSlot(cardEl.dataset.cardId, slotIdx);
+              }
+            }
+          };
+
+          window.addEventListener("pointermove", onPointerMove);
+          window.addEventListener("pointerup", onPointerUp);
+        });
+      });
+    }
+
+    resetBtn.addEventListener("click", () => {
+      if (isUnlocked) return;
+      placed = Array(8).fill(null);
+      renderBoard();
+    });
+
+    function checkSolution() {
+      if (placed.includes(null)) return;
+
+      const currentWord = placed
+        .map((id) => INITIAL_CARDS.find((c) => c.id === id).letter)
+        .join("");
+
+      if (currentWord === SECRET_WORD) {
+        unlockGift();
+      } else {
+        slotsGrid.classList.remove("shake");
+        void slotsGrid.offsetWidth;
+        slotsGrid.classList.add("shake");
+      }
+    }
+
+    function unlockGift() {
+      isUnlocked = true;
+      slots.forEach((s) => s.classList.add("unlocked"));
+      giftLid.classList.add("opened");
+      puzzleControls.style.display = "none";
+
+      playJingleBells();
+      spawnSparkles();
+
+      speechBubble.textContent = "Hurra! Du klarte det! God jul, Amanda! 🎄✨";
+      speechBubble.classList.add("visible");
+
+      const embedUrl = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0`;
+      const watchUrl = `https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`;
+      document.getElementById("ytPlayer").src = embedUrl;
+      document.getElementById("ytExternalLink").href = watchUrl;
+
+      setTimeout(() => {
+        revealBox.classList.add("active");
+        revealBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 450);
+    }
+
+    // Julenisse-trykk: hopper, spiller Bjelleklang og viser hint
+    santaBtn.addEventListener("click", () => {
+      hideWelcomeTimer();
+      santaBtn.classList.remove("santa-hop");
+      void santaBtn.offsetWidth;
+      santaBtn.classList.add("santa-hop");
+
+      playJingleBells();
+
+      if (isUnlocked) {
+        speechBubble.textContent = "Kos deg med julevideoen, Amanda! 🎅🎬";
+      } else {
+        speechBubble.textContent = SANTA_HINTS[hintIndex];
+        hintIndex = (hintIndex + 1) % SANTA_HINTS.length;
+      }
+      speechBubble.classList.add("visible");
+    });
+
+    // Spilledåse-melodi: Bjelleklang
+    function playJingleBells() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const notes = [
+          { f: 659.25, t: 0.00, d: 0.18 }, // E5
+          { f: 659.25, t: 0.22, d: 0.18 }, // E5
+          { f: 659.25, t: 0.44, d: 0.36 }, // E5
+          { f: 659.25, t: 0.88, d: 0.18 }, // E5
+          { f: 659.25, t: 1.10, d: 0.18 }, // E5
+          { f: 659.25, t: 1.32, d: 0.36 }, // E5
+          { f: 659.25, t: 1.76, d: 0.18 }, // E5
+          { f: 783.99, t: 1.98, d: 0.18 }, // G5
+          { f: 523.25, t: 2.20, d: 0.26 }, // C5
+          { f: 587.33, t: 2.50, d: 0.14 }, // D5
+          { f: 659.25, t: 2.68, d: 0.55 }  // E5
+        ];
+
+        notes.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.03);
+        });
+      } catch (e) {
+        // Ignorer dersom lyd blokkeres av nettleser
+      }
+    }
+
+    function spawnSparkles() {
+      const symbols = ["✨", "⭐", "❄️", "🎄", "🎁"];
+      for (let i = 0; i < 26; i++) {
+        const sp = document.createElement("div");
+        sp.className = "sparkle";
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = `${20 + Math.random() * 60}vw`;
+        sp.style.top = `${30 + Math.random() * 35}vh`;
+        sp.style.setProperty("--dx", `${(Math.random() - 0.5) * 240}px`);
+        sp.style.setProperty("--dy", `${-80 - Math.random() * 180}px`);
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 1450);
+      }
+    }
+
+    // Generer snøfnugg
+    const snowContainer = document.getElementById("snowContainer");
+    for (let i = 0; i < 24; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = "❄";
+      flake.style.left = `${Math.random() * 100}vw`;
+      flake.style.fontSize = `${10 + Math.random() * 12}px`;
+      flake.style.animationDuration = `${6 + Math.random() * 8}s`;
+      flake.style.animationDelay = `${Math.random() * 6}s`;
+      snowContainer.appendChild(flake);
+    }
+
+    buildTray();
+  </script>
+</body>
+</html>
