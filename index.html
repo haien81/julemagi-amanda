@@ -52,6 +52,35 @@
       }
     }
 
+    /* Disney-glitter og gyllent stjernestøv ved opplåsing */
+    .magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .magic-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 244, 179, 0.65) 0%, rgba(212, 175, 55, 0.25) 45%, transparent 75%);
+      opacity: 0;
+    }
+
+    .magic-flash.active {
+      animation: disneyFlash 1.2s ease-out forwards;
+    }
+
+    @keyframes disneyFlash {
+      0% { opacity: 0; transform: scale(0.85); }
+      25% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1.15); }
+    }
+
     /* Lyslenke øverst */
     .lights-bar {
       width: 100%;
@@ -177,6 +206,11 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 224, 130, 0.25);
       position: relative;
       overflow: hidden;
+      transition: box-shadow 0.8s ease;
+    }
+
+    .gift-box.magic-glow {
+      box-shadow: 0 0 38px rgba(255, 224, 115, 0.85), 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 3px rgba(255, 244, 180, 0.65);
     }
 
     /* Gullbånd på esken */
@@ -203,7 +237,7 @@
     }
 
     .gift-lid.opened {
-      transform: translateY(-18px) rotate(-1.5deg);
+      transform: translateY(-20px) rotate(-1.8deg);
     }
 
     .lid-ribbon-h {
@@ -322,15 +356,15 @@
     }
 
     .slot.unlocked {
-      border-color: #8ac926;
-      box-shadow: 0 0 14px rgba(138, 201, 38, 0.75);
-      animation: popWin 0.45s ease;
+      border-color: #fff3b0;
+      box-shadow: 0 0 18px rgba(255, 226, 112, 0.95);
+      animation: popWin 0.55s ease forwards;
     }
 
     @keyframes popWin {
       0% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-      100% { transform: scale(1); }
+      45% { transform: scale(1.16) translateY(-4px); }
+      100% { transform: scale(1.03); }
     }
 
     .shake {
@@ -455,7 +489,7 @@
       border-radius: 16px;
       padding: 16px 14px;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-      animation: revealFade 0.65s ease forwards;
+      animation: revealFade 0.75s ease forwards;
     }
 
     .reveal-box.active {
@@ -463,7 +497,7 @@
     }
 
     @keyframes revealFade {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -506,24 +540,12 @@
       border-radius: 24px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
-
-    /* Glitter-partikler ved seier */
-    .sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 999;
-      font-size: 1.3rem;
-      animation: sparkleFly 1.4s ease-out forwards;
-    }
-
-    @keyframes sparkleFly {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35); }
-    }
   </style>
 </head>
 <body>
   <div class="snow-container" id="snowContainer"></div>
+  <div class="magic-flash" id="magicFlash"></div>
+  <canvas class="magic-canvas" id="magicCanvas"></canvas>
 
   <div class="lights-bar" aria-hidden="true">
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
@@ -563,7 +585,7 @@
     </div>
 
     <!-- Gaveeske -->
-    <div class="gift-box">
+    <div class="gift-box" id="giftBox">
       <div class="ribbon-v"></div>
 
       <div class="gift-lid" id="giftLid">
@@ -644,7 +666,7 @@
       "Sett dem sammen: JULE + MAGI! Dra kortene opp i riktig rekkefølge!"
     ];
 
-    let placed = Array(8).fill(null); // lagrer card-id per rute
+    let placed = Array(8).fill(null);
     let isUnlocked = false;
     let hintIndex = 0;
     let welcomeTimer = null;
@@ -657,7 +679,18 @@
     const speechBubble = document.getElementById("speechBubble");
     const revealBox = document.getElementById("revealBox");
     const giftLid = document.getElementById("giftLid");
+    const giftBox = document.getElementById("giftBox");
     const puzzleControls = document.getElementById("puzzleControls");
+    const magicFlash = document.getElementById("magicFlash");
+    const magicCanvas = document.getElementById("magicCanvas");
+    const mCtx = magicCanvas.getContext("2d");
+
+    function resizeMagicCanvas() {
+      magicCanvas.width = window.innerWidth;
+      magicCanvas.height = window.innerHeight;
+    }
+    resizeMagicCanvas();
+    window.addEventListener("resize", resizeMagicCanvas);
 
     // Skjul velkomstboblen pent etter 6 sekunder hvis ingen har trykket
     welcomeTimer = setTimeout(() => {
@@ -716,7 +749,6 @@
       hideWelcomeTimer();
       speechBubble.classList.remove("visible");
 
-      // Fjern kortet hvis det allerede ligger i en annen rute
       const existingIdx = placed.indexOf(cardId);
       if (existingIdx !== -1) {
         placed[existingIdx] = null;
@@ -734,7 +766,6 @@
       }
     }
 
-    // Klikk på fylt rute sender kortet tilbake
     slots.forEach((slotEl, idx) => {
       slotEl.addEventListener("click", () => {
         if (isUnlocked) return;
@@ -745,7 +776,6 @@
       });
     });
 
-    // Touch- og mus-drag + trykk på minikort
     function attachCardEvents() {
       document.querySelectorAll(".mini-card").forEach((cardEl) => {
         let startX = 0;
@@ -796,10 +826,8 @@
             }
 
             if (!dragging) {
-              // Rent trykk -> flytt til neste ledige rute
               placeCardInNextFreeSlot(cardEl.dataset.cardId);
             } else {
-              // Slipp over en målrute
               const elemBelow = document.elementFromPoint(upEvent.clientX, upEvent.clientY);
               const targetSlot = elemBelow ? elemBelow.closest(".slot") : null;
               if (targetSlot) {
@@ -839,12 +867,16 @@
 
     function unlockGift() {
       isUnlocked = true;
-      slots.forEach((s) => s.classList.add("unlocked"));
+      slots.forEach((s, i) => {
+        setTimeout(() => s.classList.add("unlocked"), i * 55);
+      });
       giftLid.classList.add("opened");
+      giftBox.classList.add("magic-glow");
       puzzleControls.style.display = "none";
 
-      playJingleBells();
-      spawnSparkles();
+      magicFlash.classList.add("active");
+      playDisneyMagicFanfare();
+      launchDisneyPixieDust();
 
       speechBubble.textContent = "Hurra! Du klarte det! God jul, Amanda! 🎄✨";
       speechBubble.classList.add("visible");
@@ -857,7 +889,7 @@
       setTimeout(() => {
         revealBox.classList.add("active");
         revealBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }, 450);
+      }, 650);
     }
 
     // Julenisse-trykk: hopper, spiller Bjelleklang og viser hint
@@ -878,7 +910,7 @@
       speechBubble.classList.add("visible");
     });
 
-    // Spilledåse-melodi: Bjelleklang
+    // 1) Spilledåse-melodi for julenissen: Bjelleklang
     function playJingleBells() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -886,17 +918,17 @@
         const now = ctx.currentTime;
 
         const notes = [
-          { f: 659.25, t: 0.00, d: 0.18 }, // E5
-          { f: 659.25, t: 0.22, d: 0.18 }, // E5
-          { f: 659.25, t: 0.44, d: 0.36 }, // E5
-          { f: 659.25, t: 0.88, d: 0.18 }, // E5
-          { f: 659.25, t: 1.10, d: 0.18 }, // E5
-          { f: 659.25, t: 1.32, d: 0.36 }, // E5
-          { f: 659.25, t: 1.76, d: 0.18 }, // E5
-          { f: 783.99, t: 1.98, d: 0.18 }, // G5
-          { f: 523.25, t: 2.20, d: 0.26 }, // C5
-          { f: 587.33, t: 2.50, d: 0.14 }, // D5
-          { f: 659.25, t: 2.68, d: 0.55 }  // E5
+          { f: 659.25, t: 0.00, d: 0.18 },
+          { f: 659.25, t: 0.22, d: 0.18 },
+          { f: 659.25, t: 0.44, d: 0.36 },
+          { f: 659.25, t: 0.88, d: 0.18 },
+          { f: 659.25, t: 1.10, d: 0.18 },
+          { f: 659.25, t: 1.32, d: 0.36 },
+          { f: 659.25, t: 1.76, d: 0.18 },
+          { f: 783.99, t: 1.98, d: 0.18 },
+          { f: 523.25, t: 2.20, d: 0.26 },
+          { f: 587.33, t: 2.50, d: 0.14 },
+          { f: 659.25, t: 2.68, d: 0.55 }
         ];
 
         notes.forEach((n) => {
@@ -914,24 +946,199 @@
           osc.start(now + n.t);
           osc.stop(now + n.t + n.d + 0.03);
         });
-      } catch (e) {
-        // Ignorer dersom lyd blokkeres av nettleser
-      }
+      } catch (e) {}
     }
 
-    function spawnSparkles() {
-      const symbols = ["✨", "⭐", "❄️", "🎄", "🎁"];
-      for (let i = 0; i < 26; i++) {
-        const sp = document.createElement("div");
-        sp.className = "sparkle";
-        sp.textContent = symbols[i % symbols.length];
-        sp.style.left = `${20 + Math.random() * 60}vw`;
-        sp.style.top = `${30 + Math.random() * 35}vh`;
-        sp.style.setProperty("--dx", `${(Math.random() - 0.5) * 240}px`);
-        sp.style.setProperty("--dy", `${-80 - Math.random() * 180}px`);
-        document.body.appendChild(sp);
-        setTimeout(() => sp.remove(), 1450);
+    // 2) Disney-inspirert magisk harpe-/celesta-fanfare når esken låses opp
+    function playDisneyMagicFanfare() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Glitrende oppstigende harpe-arpeggio (C-dur / Lydisk eventyrklang)
+        const harpNotes = [
+          523.25, // C5
+          659.25, // E5
+          783.99, // G5
+          987.77, // B5
+          1046.50, // C6
+          1174.66, // D6
+          1318.51, // E6
+          1567.98, // G6
+          1975.53, // B6
+          2093.00  // C7
+        ];
+
+        harpNotes.forEach((freq, i) => {
+          const start = now + i * 0.085;
+          const dur = 1.15;
+
+          const osc = ctx.createOscillator();
+          const shimmer = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, start);
+
+          shimmer.type = "triangle";
+          shimmer.frequency.setValueAtTime(freq * 2, start);
+
+          const shimmerGain = ctx.createGain();
+          shimmerGain.gain.setValueAtTime(0.04, start);
+          shimmerGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + dur);
+
+          osc.connect(gain);
+          shimmer.connect(shimmerGain);
+          shimmerGain.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(start);
+          shimmer.start(start);
+          osc.stop(start + dur + 0.05);
+          shimmer.stop(start + 0.5);
+        });
+
+        // Varm eventyr-sluttakkord på toppen
+        const chordStart = now + 0.88;
+        const chordFreqs = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+        chordFreqs.forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, chordStart);
+
+          gain.gain.setValueAtTime(0.001, chordStart);
+          gain.gain.exponentialRampToValueAtTime(0.09, chordStart + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0008, chordStart + 1.8);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(chordStart);
+          osc.stop(chordStart + 1.85);
+        });
+      } catch (e) {}
+    }
+
+    // 3) Disney-glitter / tryllestøv på canvas når JULEMAGI låses opp
+    function launchDisneyPixieDust() {
+      const particles = [];
+      const colors = ["#fff7c2", "#ffd54f", "#ffecb3", "#ffffff", "#f5d76e", "#ffe082"];
+      const originX = magicCanvas.width / 2;
+      const originY = magicCanvas.height * 0.44;
+
+      // Utbrudd av stjerner og lysende gullstøv
+      for (let i = 0; i < 150; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.8 + Math.random() * 7.5;
+        particles.push({
+          x: originX + (Math.random() - 0.5) * 140,
+          y: originY + (Math.random() - 0.5) * 60,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.4,
+          size: 2.2 + Math.random() * 4.8,
+          color: colors[i % colors.length],
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.009,
+          isStar: i % 3 === 0,
+          rotation: Math.random() * Math.PI,
+          rotSpeed: (Math.random() - 0.5) * 0.14
+        });
       }
+
+      // Svevende tryllestøv-bue (Disney-stjerne-spor)
+      let arcProgress = 0;
+
+      function drawStar(ctx, cx, cy, spikes, outerR, innerR, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.shadowColor = "#ffd54f";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / spikes;
+          if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animateMagic() {
+        mCtx.clearRect(0, 0, magicCanvas.width, magicCanvas.height);
+
+        // Tegn en gyllen stjernebue over esken i starten
+        if (arcProgress < 1) {
+          arcProgress += 0.025;
+          const t = arcProgress;
+          const arcX = magicCanvas.width * (0.15 + 0.7 * t);
+          const arcY = magicCanvas.height * (0.48 - Math.sin(t * Math.PI) * 0.28);
+
+          for (let k = 0; k < 5; k++) {
+            particles.push({
+              x: arcX + (Math.random() - 0.5) * 18,
+              y: arcY + (Math.random() - 0.5) * 18,
+              vx: (Math.random() - 0.5) * 1.4,
+              vy: 0.4 + Math.random() * 1.5,
+              size: 2.5 + Math.random() * 3.5,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              alpha: 1,
+              decay: 0.015,
+              isStar: k % 2 === 0,
+              rotation: Math.random() * Math.PI,
+              rotSpeed: 0.1
+            });
+          }
+
+          drawStar(mCtx, arcX, arcY, 4, 11, 3.5, t * 4, "#ffffff", 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055; // lett tyngdekraft
+          p.vx *= 0.99;
+          p.alpha -= p.decay;
+          p.rotation += p.rotSpeed;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (p.isStar) {
+            drawStar(mCtx, p.x, p.y, 4, p.size * 1.7, p.size * 0.55, p.rotation, p.color, p.alpha);
+          } else {
+            mCtx.save();
+            mCtx.globalAlpha = Math.max(0, p.alpha);
+            mCtx.fillStyle = p.color;
+            mCtx.shadowColor = "#ffd54f";
+            mCtx.shadowBlur = 10;
+            mCtx.beginPath();
+            mCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            mCtx.fill();
+            mCtx.restore();
+          }
+        }
+
+        if (particles.length > 0 || arcProgress < 1) {
+          requestAnimationFrame(animateMagic);
+        } else {
+          mCtx.clearRect(0, 0, magicCanvas.width, magicCanvas.height);
+        }
+      }
+
+      requestAnimationFrame(animateMagic);
     }
 
     // Generer snøfnugg
