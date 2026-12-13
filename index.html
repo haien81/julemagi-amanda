@@ -875,7 +875,7 @@
       puzzleControls.style.display = "none";
 
       magicFlash.classList.add("active");
-      playDisneyMagicFanfare();
+      playChristmasUnlockFanfare();
       launchDisneyPixieDust();
 
       speechBubble.textContent = "Hurra! Du klarte det! God jul, Amanda! 🎄✨";
@@ -949,77 +949,96 @@
       } catch (e) {}
     }
 
-    // 2) Disney-inspirert magisk harpe-/celesta-fanfare når esken låses opp
-    function playDisneyMagicFanfare() {
+    // 2) Julefanfare ved opplåsing: Bjelleklang i klokkespill + Disney-tryllestøv-kling
+    function playChristmasUnlockFanfare() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         const ctx = new AudioCtx();
         const now = ctx.currentTime;
 
-        // Glitrende oppstigende harpe-arpeggio (C-dur / Lydisk eventyrklang)
-        const harpNotes = [
-          523.25, // C5
-          659.25, // E5
-          783.99, // G5
-          987.77, // B5
-          1046.50, // C6
-          1174.66, // D6
-          1318.51, // E6
-          1567.98, // G6
-          1975.53, // B6
-          2093.00  // C7
+        // Glitrende oppstigende juleklokke-intro (C5 - E5 - G5 - C6)
+        const introSparkle = [
+          { f: 523.25, t: 0.00 },
+          { f: 659.25, t: 0.08 },
+          { f: 783.99, t: 0.16 },
+          { f: 1046.50, t: 0.24 }
         ];
 
-        harpNotes.forEach((freq, i) => {
-          const start = now + i * 0.085;
-          const dur = 1.15;
-
+        introSparkle.forEach((n) => {
           const osc = ctx.createOscillator();
-          const shimmer = ctx.createOscillator();
           const gain = ctx.createGain();
-
           osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + 0.6);
+        });
 
-          shimmer.type = "triangle";
-          shimmer.frequency.setValueAtTime(freq * 2, start);
+        // "Bjelleklang, bjelleklang, over skog og hei!" i varmt klokkespill
+        const offset = 0.42;
+        const jingleNotes = [
+          { f: 659.25, t: 0.00, d: 0.20 }, // E5
+          { f: 659.25, t: 0.22, d: 0.20 }, // E5
+          { f: 659.25, t: 0.44, d: 0.40 }, // E5
+          { f: 659.25, t: 0.88, d: 0.20 }, // E5
+          { f: 659.25, t: 1.10, d: 0.20 }, // E5
+          { f: 659.25, t: 1.32, d: 0.40 }, // E5
+          { f: 659.25, t: 1.76, d: 0.20 }, // E5
+          { f: 783.99, t: 1.98, d: 0.20 }, // G5
+          { f: 523.25, t: 2.20, d: 0.28 }, // C5
+          { f: 587.33, t: 2.50, d: 0.16 }, // D5
+          { f: 659.25, t: 2.68, d: 0.95 }  // E5
+        ];
 
-          const shimmerGain = ctx.createGain();
-          shimmerGain.gain.setValueAtTime(0.04, start);
-          shimmerGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+        jingleNotes.forEach((n) => {
+          const start = now + offset + n.t;
+          const osc = ctx.createOscillator();
+          const overtone = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const overGain = ctx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(n.f, start);
+
+          // Lys klokkespill-overtone (oktav over)
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(n.f * 2, start);
+          overGain.gain.setValueAtTime(0.05, start);
+          overGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.35, n.d));
 
           gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.16, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, start + dur);
+          gain.gain.exponentialRampToValueAtTime(0.20, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + n.d);
 
           osc.connect(gain);
-          shimmer.connect(shimmerGain);
-          shimmerGain.connect(gain);
+          overtone.connect(overGain);
+          overGain.connect(gain);
           gain.connect(ctx.destination);
 
           osc.start(start);
-          shimmer.start(start);
-          osc.stop(start + dur + 0.05);
-          shimmer.stop(start + 0.5);
+          overtone.start(start);
+          osc.stop(start + n.d + 0.04);
+          overtone.stop(start + Math.min(0.4, n.d + 0.04));
         });
 
-        // Varm eventyr-sluttakkord på toppen
-        const chordStart = now + 0.88;
-        const chordFreqs = [523.25, 659.25, 783.99, 1046.50, 1318.51];
-        chordFreqs.forEach((freq) => {
+        // Varm C-dur juleakkord sammen med siste tone
+        const finaleStart = now + offset + 2.68;
+        [261.63, 329.63, 392.00, 523.25, 1046.50].forEach((freq) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, chordStart);
-
-          gain.gain.setValueAtTime(0.001, chordStart);
-          gain.gain.exponentialRampToValueAtTime(0.09, chordStart + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0008, chordStart + 1.8);
-
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, finaleStart);
+          gain.gain.setValueAtTime(0.001, finaleStart);
+          gain.gain.exponentialRampToValueAtTime(0.07, finaleStart + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0008, finaleStart + 1.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(chordStart);
-          osc.stop(chordStart + 1.85);
+          osc.start(finaleStart);
+          osc.stop(finaleStart + 1.5);
         });
       } catch (e) {}
     }
@@ -1031,7 +1050,6 @@
       const originX = magicCanvas.width / 2;
       const originY = magicCanvas.height * 0.44;
 
-      // Utbrudd av stjerner og lysende gullstøv
       for (let i = 0; i < 150; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.8 + Math.random() * 7.5;
@@ -1050,7 +1068,6 @@
         });
       }
 
-      // Svevende tryllestøv-bue (Disney-stjerne-spor)
       let arcProgress = 0;
 
       function drawStar(ctx, cx, cy, spikes, outerR, innerR, rot, color, alpha) {
@@ -1076,7 +1093,6 @@
       function animateMagic() {
         mCtx.clearRect(0, 0, magicCanvas.width, magicCanvas.height);
 
-        // Tegn en gyllen stjernebue over esken i starten
         if (arcProgress < 1) {
           arcProgress += 0.025;
           const t = arcProgress;
@@ -1106,7 +1122,7 @@
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.055; // lett tyngdekraft
+          p.vy += 0.055;
           p.vx *= 0.99;
           p.alpha -= p.decay;
           p.rotation += p.rotSpeed;
