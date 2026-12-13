@@ -226,6 +226,18 @@
       z-index: 2;
     }
 
+    /* Kristtorn-pynt nede til høyre */
+    .holly-corner {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.92;
+    }
+
     /* Lokk på esken */
     .gift-lid {
       background: linear-gradient(180deg, #b82920 0%, #8b1c15 100%);
@@ -249,6 +261,29 @@
       height: 18px;
       background: linear-gradient(180deg, #b88924, #f5d76e 50%, #b88924);
       z-index: 1;
+    }
+
+    /* Gullsløyfe der båndene krysser */
+    .lid-bow {
+      position: absolute;
+      right: calc(22% - 15px);
+      top: 50%;
+      transform: translateY(-52%);
+      width: 52px;
+      height: 32px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .holly-lid {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .tag-card {
@@ -558,23 +593,16 @@
     <div class="santa-row">
       <button class="santa-btn" id="santaBtn" aria-label="Trykk på julenissen for tips">
         <svg viewBox="0 0 100 100" width="68" height="68">
-          <!-- Lue -->
           <path d="M22 44 C24 16, 68 12, 82 32 C72 32, 66 36, 65 44 Z" fill="#c93028"/>
           <circle cx="84" cy="33" r="7" fill="#fffdf8"/>
           <rect x="20" y="38" width="52" height="11" rx="5.5" fill="#fffdf8"/>
-          <!-- Ansikt -->
           <circle cx="46" cy="57" r="20" fill="#fbd2b8"/>
-          <!-- Øyne -->
           <circle cx="39" cy="53" r="2.5" fill="#2b1815"/>
           <circle cx="53" cy="53" r="2.5" fill="#2b1815"/>
-          <!-- Kinn -->
           <circle cx="34" cy="59" r="3.5" fill="#f28b82" opacity="0.65"/>
           <circle cx="58" cy="59" r="3.5" fill="#f28b82" opacity="0.65"/>
-          <!-- Nese -->
           <circle cx="46" cy="58" r="4.2" fill="#e06666"/>
-          <!-- Skjegg -->
           <path d="M24 58 C22 82, 34 94, 46 94 C58 94, 70 82, 68 58 C60 66, 32 66, 24 58 Z" fill="#fffdf8"/>
-          <!-- Bart -->
           <path d="M33 64 C39 60, 45 62, 46 65 C47 62, 53 60, 59 64 C55 69, 48 68, 46 66 C44 68, 37 69, 33 64 Z" fill="#f4efe6"/>
         </svg>
       </button>
@@ -588,8 +616,33 @@
     <div class="gift-box" id="giftBox">
       <div class="ribbon-v"></div>
 
+      <!-- Kristtorn nede til høyre -->
+      <svg class="holly-corner" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 22 C10 18, 6 10, 14 7 C17 11, 20 15, 20 22 Z" fill="#2e7d32"/>
+        <path d="M20 22 C30 18, 34 10, 26 7 C23 11, 20 15, 20 22 Z" fill="#1b5e20"/>
+        <circle cx="18" cy="23" r="3.3" fill="#ff5252"/>
+        <circle cx="23" cy="24" r="3.3" fill="#d32f2f"/>
+        <circle cx="20" cy="27" r="3.1" fill="#ff1744"/>
+      </svg>
+
       <div class="gift-lid" id="giftLid">
         <div class="lid-ribbon-h"></div>
+
+        <!-- Kristtorn på lokket -->
+        <svg class="holly-lid" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 20 C10 16, 6 8, 14 5 C17 9, 20 13, 20 20 Z" fill="#2e7d32"/>
+          <path d="M20 20 C30 16, 34 8, 26 5 C23 9, 20 13, 20 20 Z" fill="#1b5e20"/>
+          <circle cx="18" cy="21" r="3.2" fill="#ff5252"/>
+          <circle cx="23" cy="22" r="3.2" fill="#d32f2f"/>
+        </svg>
+
+        <!-- Gullsløyfe -->
+        <svg class="lid-bow" viewBox="0 0 60 36" aria-hidden="true">
+          <path d="M28 18 C14 4, 4 10, 10 22 C14 27, 23 23, 28 18 Z" fill="#f5d76e" stroke="#9e7216" stroke-width="1.5"/>
+          <path d="M32 18 C46 4, 56 10, 50 22 C46 27, 37 23, 32 18 Z" fill="#f5d76e" stroke="#9e7216" stroke-width="1.5"/>
+          <circle cx="30" cy="18" r="5.5" fill="#ffe885" stroke="#9e7216" stroke-width="1.5"/>
+        </svg>
+
         <div class="tag-card">
           <div><span>TIL:</span> Amanda</div>
           <div><span>FRA:</span> Familien</div>
@@ -875,7 +928,7 @@
       puzzleControls.style.display = "none";
 
       magicFlash.classList.add("active");
-      playChristmasUnlockFanfare();
+      playJingleBells();
       launchDisneyPixieDust();
 
       speechBubble.textContent = "Hurra! Du klarte det! God jul, Amanda! 🎄✨";
@@ -910,7 +963,7 @@
       speechBubble.classList.add("visible");
     });
 
-    // 1) Spilledåse-melodi for julenissen: Bjelleklang
+    // Spilledåse-melodi: Bjelleklang
     function playJingleBells() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -949,108 +1002,14 @@
       } catch (e) {}
     }
 
-    // 2) Julefanfare ved opplåsing: Bjelleklang i klokkespill + Disney-tryllestøv-kling
-    function playChristmasUnlockFanfare() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        // Glitrende oppstigende juleklokke-intro (C5 - E5 - G5 - C6)
-        const introSparkle = [
-          { f: 523.25, t: 0.00 },
-          { f: 659.25, t: 0.08 },
-          { f: 783.99, t: 0.16 },
-          { f: 1046.50, t: 0.24 }
-        ];
-
-        introSparkle.forEach((n) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(n.f, now + n.t);
-          gain.gain.setValueAtTime(0.001, now + n.t);
-          gain.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + n.t + 0.55);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + n.t);
-          osc.stop(now + n.t + 0.6);
-        });
-
-        // "Bjelleklang, bjelleklang, over skog og hei!" i varmt klokkespill
-        const offset = 0.42;
-        const jingleNotes = [
-          { f: 659.25, t: 0.00, d: 0.20 }, // E5
-          { f: 659.25, t: 0.22, d: 0.20 }, // E5
-          { f: 659.25, t: 0.44, d: 0.40 }, // E5
-          { f: 659.25, t: 0.88, d: 0.20 }, // E5
-          { f: 659.25, t: 1.10, d: 0.20 }, // E5
-          { f: 659.25, t: 1.32, d: 0.40 }, // E5
-          { f: 659.25, t: 1.76, d: 0.20 }, // E5
-          { f: 783.99, t: 1.98, d: 0.20 }, // G5
-          { f: 523.25, t: 2.20, d: 0.28 }, // C5
-          { f: 587.33, t: 2.50, d: 0.16 }, // D5
-          { f: 659.25, t: 2.68, d: 0.95 }  // E5
-        ];
-
-        jingleNotes.forEach((n) => {
-          const start = now + offset + n.t;
-          const osc = ctx.createOscillator();
-          const overtone = ctx.createOscillator();
-          const gain = ctx.createGain();
-          const overGain = ctx.createGain();
-
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(n.f, start);
-
-          // Lys klokkespill-overtone (oktav over)
-          overtone.type = "sine";
-          overtone.frequency.setValueAtTime(n.f * 2, start);
-          overGain.gain.setValueAtTime(0.05, start);
-          overGain.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.35, n.d));
-
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.20, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, start + n.d);
-
-          osc.connect(gain);
-          overtone.connect(overGain);
-          overGain.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(start);
-          overtone.start(start);
-          osc.stop(start + n.d + 0.04);
-          overtone.stop(start + Math.min(0.4, n.d + 0.04));
-        });
-
-        // Varm C-dur juleakkord sammen med siste tone
-        const finaleStart = now + offset + 2.68;
-        [261.63, 329.63, 392.00, 523.25, 1046.50].forEach((freq) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, finaleStart);
-          gain.gain.setValueAtTime(0.001, finaleStart);
-          gain.gain.exponentialRampToValueAtTime(0.07, finaleStart + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0008, finaleStart + 1.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(finaleStart);
-          osc.stop(finaleStart + 1.5);
-        });
-      } catch (e) {}
-    }
-
-    // 3) Disney-glitter / tryllestøv på canvas når JULEMAGI låses opp
+    // Disney-glitter / tryllestøv på canvas når JULEMAGI låses opp
     function launchDisneyPixieDust() {
       const particles = [];
       const colors = ["#fff7c2", "#ffd54f", "#ffecb3", "#ffffff", "#f5d76e", "#ffe082"];
       const originX = magicCanvas.width / 2;
       const originY = magicCanvas.height * 0.44;
 
-      for (let i = 0; i < 150; i++) {
+      for (let i = 0; i < 160; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.8 + Math.random() * 7.5;
         particles.push({
@@ -1058,7 +1017,7 @@
           y: originY + (Math.random() - 0.5) * 60,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 2.4,
-          size: 2.2 + Math.random() * 4.8,
+          size: 2.4 + Math.random() * 4.8,
           color: colors[i % colors.length],
           alpha: 1,
           decay: 0.008 + Math.random() * 0.009,
@@ -1069,6 +1028,7 @@
       }
 
       let arcProgress = 0;
+      const trailPoints = [];
 
       function drawStar(ctx, cx, cy, spikes, outerR, innerR, rot, color, alpha) {
         ctx.save();
@@ -1077,7 +1037,7 @@
         ctx.globalAlpha = Math.max(0, alpha);
         ctx.fillStyle = color;
         ctx.shadowColor = "#ffd54f";
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 14;
         ctx.beginPath();
         for (let i = 0; i < spikes * 2; i++) {
           const r = i % 2 === 0 ? outerR : innerR;
@@ -1096,26 +1056,46 @@
         if (arcProgress < 1) {
           arcProgress += 0.025;
           const t = arcProgress;
-          const arcX = magicCanvas.width * (0.15 + 0.7 * t);
+          const arcX = magicCanvas.width * (0.14 + 0.72 * t);
           const arcY = magicCanvas.height * (0.48 - Math.sin(t * Math.PI) * 0.28);
+          trailPoints.push({ x: arcX, y: arcY, alpha: 1 });
 
-          for (let k = 0; k < 5; k++) {
+          for (let k = 0; k < 6; k++) {
             particles.push({
               x: arcX + (Math.random() - 0.5) * 18,
               y: arcY + (Math.random() - 0.5) * 18,
               vx: (Math.random() - 0.5) * 1.4,
               vy: 0.4 + Math.random() * 1.5,
-              size: 2.5 + Math.random() * 3.5,
+              size: 2.6 + Math.random() * 3.6,
               color: colors[Math.floor(Math.random() * colors.length)],
               alpha: 1,
-              decay: 0.015,
+              decay: 0.014,
               isStar: k % 2 === 0,
               rotation: Math.random() * Math.PI,
               rotSpeed: 0.1
             });
           }
 
-          drawStar(mCtx, arcX, arcY, 4, 11, 3.5, t * 4, "#ffffff", 1);
+          drawStar(mCtx, arcX, arcY, 4, 12, 4, t * 4, "#ffffff", 1);
+        }
+
+        // Tegn glødende gullspor langs stjernebuen
+        for (let j = 1; j < trailPoints.length; j++) {
+          const p0 = trailPoints[j - 1];
+          const p1 = trailPoints[j];
+          p1.alpha -= 0.022;
+          if (p1.alpha > 0) {
+            mCtx.save();
+            mCtx.strokeStyle = `rgba(255, 232, 130, ${p1.alpha * 0.85})`;
+            mCtx.lineWidth = 3.5;
+            mCtx.shadowColor = "#ffd54f";
+            mCtx.shadowBlur = 12;
+            mCtx.beginPath();
+            mCtx.moveTo(p0.x, p0.y);
+            mCtx.lineTo(p1.x, p1.y);
+            mCtx.stroke();
+            mCtx.restore();
+          }
         }
 
         for (let i = particles.length - 1; i >= 0; i--) {
